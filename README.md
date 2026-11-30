@@ -4,7 +4,7 @@ Rescued Treasures Pet Adoptions fundraising storefront. Buildless HTML, shared C
 
 Production is GitHub Pages at shoprtpa.com in rescuedtreasurescats/shopRTPA. Keep CNAME, .nojekyll, and production hosting configuration unchanged. The older Sites publication is a separate private review copy.
 
-The home page features apparel collections, See’s Candies, Giving Bean, Litter-Robot referrals, the Winter Wonderland raffle, and clearly labeled upcoming cookies. The apparel gallery supports text search, collection filters, and garment filters. Existing category URLs and all 22 curated Amazon product links are preserved. The complete Amazon collection link is the URL supplied by Sue on November 30, 2026.
+The home page features apparel collections, See’s Candies, Giving Bean, Litter-Robot referrals, the Winter Wonderland raffle, and clearly labeled upcoming cookies. The apparel gallery supports text search, collection filters, and garment filters. Existing category URLs and all 22 curated Amazon product links are preserved. The Amazon brand-search link is the URL supplied by Sue on November 30, 2026.
 
 Amazon and other fundraising partners own checkout and display current prices, options, availability, delivery, and returns. No on-site payments, accounts, inventory, or customer data collection. Cookie concept previews remain labeled as concepts. Public rescue links use rescued-treasures.com.
 
