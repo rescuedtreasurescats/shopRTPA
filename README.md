@@ -1,9 +1,11 @@
-# Paws for a Cause — Shop RTPA
+# Paws for a Cause - Shop RTPA
 
-Rescued Treasures Pet Adoptions merchandise hub. Static HTML in dist/.
+Rescued Treasures Pet Adoptions fundraising storefront. Buildless HTML, shared CSS and JavaScript, and local product imagery.
 
-The featured Rescue Classic shirt uses the approved artwork, with illustrated garment previews. Shopping links go to the exact Amazon brand-search URL supplied by Sue on October 27, 2026. Amazon owns checkout and displays current prices, availability, sizes, colors, delivery, and returns. No on-site payments or inventory.
+Production is GitHub Pages at shoprtpa.com in rescuedtreasurescats/shopRTPA. Keep CNAME, .nojekyll, and production hosting configuration unchanged. The older Sites publication is a separate private review copy.
 
-More designs and sweet treats are clearly marked as upcoming. Existing cat/dog and cookie concept imagery is retained; it does not depict actual RTPA animals or vendor inventory. Public rescue links use rescued-treasures.com, never the internal volunteer website.
+The home page features apparel collections, See’s Candies, Giving Bean, Litter-Robot referrals, the Winter Wonderland raffle, and clearly labeled upcoming cookies. The apparel gallery supports text search, collection filters, and garment filters. Existing category URLs and all 20 curated Amazon product links are preserved. The complete Amazon collection link is the URL supplied by Sue on November 30, 2026.
 
-The Sites publication is the private review copy. Production is GitHub Pages at shoprtpa.com in rescuedtreasurescats/shopRTPA. Keep CNAME and production hosting configuration unchanged.
+Amazon and other fundraising partners own checkout and display current prices, options, availability, delivery, and returns. No on-site payments, accounts, inventory, or customer data collection. Cookie concept previews remain labeled as concepts. Public rescue links use rescued-treasures.com.
+
+When adding apparel, keep the all-apparel and collection pages in sync, use the exact product URL and its actual image, update the displayed catalog count, and verify the collection and garment filters. Catalog images are cached locally for reliable loading. Current partner prices, shipping rates, referral discounts, and availability are intentionally left to partner checkout. Raffle details reflect the approved $10 each / 4 for $30 offer and December 20, 2026 drawing.
