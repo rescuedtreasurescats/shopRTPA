@@ -87,3 +87,29 @@
 @media(max-width:900px){.raffle-promo{grid-template-columns:100px minmax(0,1fr) auto;gap:18px;padding:18px 20px}.raffle-promo-art img{width:65px;height:65px}.raffle-promo-art img+img{width:58px;height:72px}.raffle-promo-copy p{max-width:470px}.raffle-promo-cta{padding-inline:16px}}
 @media(max-width:730px){.raffle-promo-wrap{padding-block:14px}.raffle-promo{grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px}.raffle-promo-art{display:none}.raffle-promo-copy h2{font-size:1.5rem}.raffle-promo-copy p{display:none}.raffle-promo-label{font-size:.875rem}.raffle-promo-cta{font-size:.9375rem;padding-inline:16px}}
 @media(max-width:440px){.raffle-promo{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px 18px}.raffle-promo-copy h2{font-size:1.45rem;margin-bottom:0}.raffle-promo-cta{justify-self:start;min-height:44px;padding-block:9px}}
+
+/* Standalone raffle posts preserve the gallery and its compact home promo. */
+.raffle-post{padding-top:14px;max-width:1100px}
+.raffle-post-nav{display:flex;justify-content:space-between;gap:20px;margin-bottom:22px}
+.raffle-post-heading{margin-bottom:26px;max-width:850px}
+.raffle-post-heading h1{font:400 clamp(2rem,4vw,3rem)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0}
+.raffle-post-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}
+.raffle-post-story{min-width:0}
+.raffle-post-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:28px}
+.raffle-post-photos.two-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.raffle-post-photos figure{margin:0;min-width:0;background:#f0f3f3;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.raffle-post-photos img{width:100%;height:auto;max-height:540px;object-fit:contain}
+.raffle-post-photos figcaption{padding:12px;font-size:.9375rem;font-weight:650;text-align:center}
+.raffle-post-copy{white-space:pre-line;overflow-wrap:anywhere;font-size:1rem;line-height:1.75;color:var(--ink)}
+.raffle-post-copy a{color:var(--deep);font-weight:700}
+.raffle-post-original{margin-top:28px;font-size:.875rem;color:var(--muted)}
+.raffle-post-ticket{position:sticky;top:20px;border:1px solid #c9dddd;border-radius:14px;padding:23px;background:#eef7f7}
+.raffle-post-ticket>p{font-size:1rem;color:var(--muted)}
+.raffle-post-ticket .raffle-post-price{color:var(--ink);font-size:1.25rem;line-height:1.4;font-weight:750}
+.raffle-post-note{padding:15px;background:#fff;border-radius:8px;border:1px solid #c9dddd;margin:18px 0}
+.raffle-post-note p{font-size:.9375rem;margin-bottom:10px}
+.raffle-post-note p:last-child{margin-bottom:0;overflow-wrap:anywhere;color:var(--deep)}
+.raffle-post-ticket .btn{width:100%}
+.raffle-post-ticket .raffle-post-small{font-size:.875rem;margin:13px 0 0}
+@media(max-width:800px){.raffle-post-layout{grid-template-columns:minmax(0,1fr);gap:24px}.raffle-post-ticket{position:static;grid-row:1;max-width:none}.raffle-post-heading{margin-bottom:20px}.raffle-post-photos img{max-height:500px}}
+@media(max-width:480px){.raffle-post-nav{gap:12px;margin-bottom:18px}.raffle-post-nav .text-link{font-size:.875rem}.raffle-post-photos.two-photos{grid-template-columns:minmax(0,1fr)}.raffle-post-ticket{padding:20px}.raffle-post-copy{line-height:1.7}}

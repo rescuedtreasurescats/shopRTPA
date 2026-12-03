@@ -29,3 +29,11 @@ Master list source links:
 - Basket 2: https://www.facebook.com/groups/147953258572717/permalink/30067345389540109
 - Basket 3: https://www.facebook.com/groups/147953258572717/permalink/30085593834381931
 - Grand prize: https://www.facebook.com/groups/147953258572717/permalink/29765998199674831
+
+## Full raffle posts on ShopRTPA
+
+Each gallery photo and Full details & photos link opens an on-site post: raffle-books.html, raffle-tea.html, raffle-aveda.html, and raffle-litter-robot.html. The gallery layout and compact homepage promo are unchanged. Each post reproduces the approved published Facebook body text captured December 3, with local copies of the posted photos (including both book baskets). Facebook UI, comments, reactions, and login prompts are excluded. Truncated display URLs are expanded to the already-approved PayPal payment links. No Facebook account is needed to read or buy tickets.
+
+The manifest stores each prize's detailsPage, photos, postText, sourceCapturedOn, and original Facebook ID. For future raffles, author the complete approved post once, save it in postText, create the matching on-site detail page, and use that same copy for any later Facebook post. Only publish announced/approved raffles. Keep the homepage promo compact and the gallery card style unchanged; point photo and Full details links to the new detailsPage. Preserve the separate basket/robot payment URLs and note requirements. Online checkout links close after December 18 and all on-site raffle posts expire December 20 at 5 p.m. Eastern, showing an ended message at their direct URLs. Add both on-site and original Facebook links to the running master list.
+
+The website uses direct existing PayPal checkout links; it does not take payments or collect buyer information itself. The Facebook discovery check remains paused while Facebook requires sign-in.
