@@ -10,7 +10,8 @@
       document.documentElement.setAttribute('data-raffles-expired', '');
       document.querySelectorAll('dialog[data-raffle-season][open]').forEach(dialog => dialog.close());
       document.querySelectorAll('[data-raffle-season]').forEach(node => node.remove());
-      document.body.classList.remove('modal-open');
+      if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
+      document.querySelectorAll('[data-raffle-ended]').forEach(node => { node.hidden = false; });
       return;
     }
     const onlineClosed = now >= onlineEnd;

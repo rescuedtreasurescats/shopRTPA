@@ -25,8 +25,8 @@
 .winter-feature{padding:52px 0 38px;background:#102d3a;color:#fff;scroll-margin-top:16px}
 .winter-heading{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;margin-bottom:28px}
 .winter-heading .eyebrow,.winter-grand .eyebrow{color:#f0d596;font-size:.875rem}
-.winter-heading h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.5rem,5vw,4.3rem);letter-spacing:-.04em;margin-bottom:15px}
-.winter-heading>div>p{font-size:1.25rem;color:#e0ebee;line-height:1.55;margin:0}
+.winter-heading :is(h1,h2){font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.5rem,5vw,4.3rem);letter-spacing:-.04em;margin-bottom:15px}
+.winter-heading>div:not(.winter-event)>p{font-size:1.25rem;color:#e0ebee;line-height:1.55;margin:0}
 .winter-event{border-left:1px solid #57707b;padding-left:28px}
 .winter-event-date{font-size:1.2rem;font-weight:750;display:block;margin-bottom:12px;color:#f4dfad}
 .winter-event p{margin:0 0 10px;font-size:1rem;color:#e0ebee}
@@ -65,5 +65,25 @@
 .winter-card-copy .winter-in-person{background:#edf6f4;border-radius:7px;padding:12px;font-size:.9375rem}
 .winter-grand .winter-in-person{padding:14px 0 0;margin:0}
 @media(max-width:1000px){.winter-grid{gap:16px}.winter-card-copy{padding:20px}.winter-card h3{font-size:1.45rem}.winter-heading{gap:28px;grid-template-columns:minmax(0,1fr) 300px}.winter-grand{grid-template-columns:260px minmax(0,1fr)}.winter-grand-copy{padding:26px}}
-@media(max-width:760px){.winter-feature{padding-block:34px}.winter-heading{grid-template-columns:1fr;gap:22px}.winter-heading h2{font-size:clamp(2.6rem,8vw,3.8rem)}.winter-heading>div>p{font-size:1.125rem}.winter-event{border-left:0;border-top:1px solid #57707b;padding:20px 0 0}.winter-grid{grid-template-columns:1fr}.winter-card{display:grid;grid-template-columns:42% minmax(0,1fr)}.winter-photo{height:100%;min-height:300px;aspect-ratio:auto}.winter-card-copy{padding:22px}.winter-grand{grid-template-columns:230px minmax(0,1fr)}.winter-grand-copy{padding:24px}.winter-grand-actions{gap:6px}}
+@media(max-width:760px){.winter-feature{padding-block:34px}.winter-heading{grid-template-columns:1fr;gap:22px}.winter-heading :is(h1,h2){font-size:clamp(2.6rem,8vw,3.8rem)}.winter-heading>div:not(.winter-event)>p{font-size:1.125rem}.winter-event{border-left:0;border-top:1px solid #57707b;padding:20px 0 0}.winter-grid{grid-template-columns:1fr}.winter-card{display:grid;grid-template-columns:42% minmax(0,1fr)}.winter-photo{height:100%;min-height:300px;aspect-ratio:auto}.winter-card-copy{padding:22px}.winter-grand{grid-template-columns:230px minmax(0,1fr)}.winter-grand-copy{padding:24px}.winter-grand-actions{gap:6px}}
 @media(max-width:540px){.winter-card,.winter-grand{display:flex;flex-direction:column}.winter-photo{width:100%;min-height:0;aspect-ratio:1/1}.winter-card-copy{width:100%;padding:24px}.winter-card h3{font-size:1.75rem}.winter-grand-photo{width:100%;height:auto;max-height:none}.winter-grand-photo img{max-height:380px;object-fit:contain}.winter-grand-copy{padding:26px}.winter-grand-actions{align-items:stretch;flex-direction:column;gap:4px}.winter-grand-actions .winter-post{justify-content:center}.winter-sales{padding:16px;font-size:.9375rem}.winter-ticket-note{padding:18px}.winter-event-date{font-size:1.1rem}}
+
+/* Compact home-page promo; all prize cards live on raffles.html. */
+.raffle-promo-wrap{padding-block:18px;scroll-margin-top:18px}
+.raffle-promo{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:22px;align-items:center;padding:18px 24px;border-radius:12px;background:#102d3a;color:#fff;text-decoration:none;border:1px solid #355562}
+.raffle-promo:hover{background:#173b49}
+.raffle-promo-art{display:flex;align-items:center;height:82px;min-width:0}
+.raffle-promo-art img{width:82px;height:76px;object-fit:cover;border:3px solid #edf4f5;border-radius:8px;box-shadow:0 3px 10px #0003;transform:rotate(-5deg)}
+.raffle-promo-art img+img{width:70px;height:82px;object-fit:contain;background:#0b1d2a;margin-left:-20px;transform:rotate(5deg)}
+.raffle-promo-label{display:block;color:#f4dca4;font-size:.875rem;font-weight:700;margin-bottom:5px}
+.raffle-promo-copy h2{font:400 clamp(1.4rem,2.4vw,1.85rem)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0 0 6px}
+.raffle-promo-copy p{font-size:1rem;line-height:1.45;color:#dcebef;margin:0}
+.raffle-promo-cta{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:11px 20px;border-radius:7px;background:#f4dca4;color:#14313e;font-size:.9375rem;line-height:1.4;font-weight:750;white-space:nowrap}
+.raffle-promo:hover .raffle-promo-cta{background:#ffe8b5}
+.raffle-page-nav{padding-block:8px}
+.raffle-page-nav .text-link{font-size:.9375rem}
+.raffle-ended{max-width:780px;min-height:45vh;padding-block:64px}
+[data-raffles-expired] [data-raffle-ended]{display:block!important}
+@media(max-width:900px){.raffle-promo{grid-template-columns:100px minmax(0,1fr) auto;gap:18px;padding:18px 20px}.raffle-promo-art img{width:65px;height:65px}.raffle-promo-art img+img{width:58px;height:72px}.raffle-promo-copy p{max-width:470px}.raffle-promo-cta{padding-inline:16px}}
+@media(max-width:730px){.raffle-promo-wrap{padding-block:14px}.raffle-promo{grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px}.raffle-promo-art{display:none}.raffle-promo-copy h2{font-size:1.5rem}.raffle-promo-copy p{display:none}.raffle-promo-label{font-size:.875rem}.raffle-promo-cta{font-size:.9375rem;padding-inline:16px}}
+@media(max-width:440px){.raffle-promo{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px 18px}.raffle-promo-copy h2{font-size:1.45rem;margin-bottom:0}.raffle-promo-cta{justify-self:start;min-height:44px;padding-block:9px}}
