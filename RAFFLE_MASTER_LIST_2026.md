@@ -8,6 +8,7 @@ Running list of published raffles. Add each new basket here when its Facebook po
 | Basket 2 — Tea | A Cup of Cozy: The Ultimate Tea Lover’s Basket | https://shoprtpa.com/raffle-tea.html | https://www.facebook.com/groups/147953258572717/permalink/30067345389540109 |
 | Basket 3 — Aveda | Aveda Luxury Spa Basket — donated by Sterling Salon | https://shoprtpa.com/raffle-aveda.html | https://www.facebook.com/groups/147953258572717/permalink/30085593834381931 |
 | Basket 4 — Stocking | Meowy Christmas Stocking | https://shoprtpa.com/raffle-stocking.html | https://www.facebook.com/groups/147953258572717/permalink/30085785851029396 |
+| Basket 5 — Baking | Christmas Cookie Kitchen Basket | https://shoprtpa.com/raffle-christmas-cookie-kitchen.html | |
 | Grand prize | Litter-Robot 4 — donated by Whisker | https://shoprtpa.com/raffle-litter-robot.html | https://www.facebook.com/groups/147953258572717/permalink/29765998199674831 |
 
 Drawing: Sunday, December 20, 2026. Baskets at 2 p.m. Eastern; Litter-Robot at 3 p.m. Eastern. Pet Supplies Plus, 980 Ridge Road, Webster, NY.
