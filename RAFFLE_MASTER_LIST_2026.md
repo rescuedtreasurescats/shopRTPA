@@ -1,6 +1,6 @@
 # Winter Wonderland 2026 — Raffle Master List
 
-Running list of published raffles. Add each new basket here when its Facebook post is published.
+Running list of approved website raffles. Add each Facebook permalink when its scheduled post is published.
 
 | Raffle | Basket / prize name | ShopRTPA post | Facebook post |
 | --- | --- | --- | --- |
@@ -9,6 +9,8 @@ Running list of published raffles. Add each new basket here when its Facebook po
 | Basket 3 — Aveda | Aveda Luxury Spa Basket — donated by Sterling Salon | https://shoprtpa.com/raffle-aveda.html | https://www.facebook.com/groups/147953258572717/permalink/30085593834381931 |
 | Basket 4 — Stocking | Meowy Christmas Stocking | https://shoprtpa.com/raffle-stocking.html | https://www.facebook.com/groups/147953258572717/permalink/30085785851029396 |
 | Basket 5 — Baking | Christmas Cookie Kitchen Basket | https://shoprtpa.com/raffle-christmas-cookie-kitchen.html | |
+| Basket 6 - Lottery Tree | A Little Tree, a Lot of Luck | https://shoprtpa.com/raffle-lottery-tree.html | |
+| Basket 7 - Lottery Wreath | A Wreath of Good Fortune | https://shoprtpa.com/raffle-lottery-wreath.html | |
 | Grand prize | Litter-Robot 4 — donated by Whisker | https://shoprtpa.com/raffle-litter-robot.html | https://www.facebook.com/groups/147953258572717/permalink/29765998199674831 |
 
 Drawing: Sunday, December 20, 2026. Baskets at 2 p.m. Eastern; Litter-Robot at 3 p.m. Eastern. Pet Supplies Plus, 980 Ridge Road, Webster, NY.
@@ -20,3 +22,5 @@ Full raffle collection: https://shoprtpa.com/raffles.html
 Website raffle feature comes down December 20, 2026 at 5 p.m. Eastern. Keep this master list after the feature is removed.
 
 Last updated: December 3, 2026. The five Facebook links and prize mappings were verified against their published posts. Matching ShopRTPA posts now contain the full approved copy and photos, with the same PayPal links.
+
+Lottery tree (#6) and lottery wreath (#7) are approved for the website; their Facebook posts are scheduled and permalinks will be added after publication. Each purchase applies to its named raffle.
