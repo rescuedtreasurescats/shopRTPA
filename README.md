@@ -15,3 +15,17 @@ The Look Who Got a Tomorrow collection includes the regular T-shirt, women’s V
 Verified Tomorrow products are labeled as front-and-back designs. Their badges open the approved back artwork, and the collection shows a back-design preview. Artwork is losslessly encoded from the original RTPA_Tomorrow_Back_Amazon.png in the rescue’s Amazon apparel Drive folder.
 
 The Rescue Classics crossbody bag (B0HTHKMD7B) appears in Accessories and the searchable main catalog. Its black product photo uses Sue’s supplied screenshot, framed without Amazon controls or pricing; the source image remains unmodified. The product card notes the black and beige options shown in the approved listing.
+
+## Winter Wonderland 2026 raffle feature
+
+The home page includes published Books (#1, two winners), Tea (#2), and Aveda (#3, Sterling Salon) baskets plus the Whisker-donated Litter-Robot 4 grand prize. assets/raffles-2026.json stores the approved source details and Facebook permalinks. The basket payment button is CA5LPAJRUANE6 ($5/1 or $20/5); the separate robot button is DLGXZF5BW45ZN ($10/1 or $30/4). Basket drawings are December 20 at 2 p.m. Eastern; robot at 3 p.m. The public posts supplied by Sue are authoritative.
+
+When Sue posts a new basket, add its published name, number, source permalink, approved photo, payment note, sponsor, and short description to the manifest and to the gallery in the marked WINTER-WONDERLAND-2026 block. Add its name/link to the running master list. Do not publish unreleased baskets. Preserve the shared basket dialog and exact phone-number requirement. The manifest is documentation for ongoing edits; HTML is rendered statically and does not fetch the JSON.
+
+Online PayPal buttons close at midnight Eastern after December 18. In-person availability is shown until the relevant drawing, then a thank-you message. All raffle promotions, dialogs, and navigation links are automatically removed from the DOM on December 20, 2026 at 5 p.m. Eastern (22:00 UTC), including open/background tabs on return. A pre-paint date check hides them before the shared script runs. The separately scheduled cleanup removes the seasonal source after the event; retain all regular merchandise and the year-round Litter-Robot referral.
+
+Master list source links:
+- Basket 1: https://www.facebook.com/groups/147953258572717/permalink/30062073933400588
+- Basket 2: https://www.facebook.com/groups/147953258572717/permalink/30067345389540109
+- Basket 3: https://www.facebook.com/groups/147953258572717/permalink/30085593834381931
+- Grand prize: https://www.facebook.com/groups/147953258572717/permalink/29765998199674831

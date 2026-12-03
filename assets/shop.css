@@ -17,3 +17,53 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .print-badge{border:1px solid #a4c9c7;background:#e4f5ef;color:#07556b;text-decoration:underline;text-underline-offset:3px;min-height:34px;margin-bottom:12px;cursor:pointer;white-space:normal}.print-badge:hover{background:#fff0bb}.back-art{display:block;width:100%;height:auto;aspect-ratio:4380/2424;overflow:hidden;background:#172b31;border-radius:7px}.two-sided-note{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center;border:1px solid #bdd8d7;border-radius:14px;padding:20px;background:#eef7f7;margin:18px 0 24px}.two-sided-note h3{font-size:1.4rem;margin-bottom:8px}.two-sided-note p{margin:0;color:var(--muted)}.two-sided-note .eyebrow{margin-bottom:7px}.back-art-button{display:block;border:1px solid var(--line);border-radius:9px;padding:12px;background:#172b31;overflow:hidden}.two-sided-note .text-link{border:0;padding:0;background:none;text-align:left;margin-top:8px;text-decoration:underline}.dialog-body .back-art{margin-bottom:20px}@media(max-width:600px){.two-sided-note{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}.back-art-button{max-width:260px;width:100%}}
+
+
+/* Winter Wonderland 2026: seasonal feature */
+[data-raffles-expired] [data-raffle-season]{display:none!important}
+.hero-raffle-link{width:100%;font-size:.9375rem;font-weight:700;color:var(--deep);padding-block:7px}
+.winter-feature{padding:52px 0 38px;background:#102d3a;color:#fff;scroll-margin-top:16px}
+.winter-heading{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:48px;margin-bottom:28px}
+.winter-heading .eyebrow,.winter-grand .eyebrow{color:#f0d596;font-size:.875rem}
+.winter-heading h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.5rem,5vw,4.3rem);letter-spacing:-.04em;margin-bottom:15px}
+.winter-heading>div>p{font-size:1.25rem;color:#e0ebee;line-height:1.55;margin:0}
+.winter-event{border-left:1px solid #57707b;padding-left:28px}
+.winter-event-date{font-size:1.2rem;font-weight:750;display:block;margin-bottom:12px;color:#f4dfad}
+.winter-event p{margin:0 0 10px;font-size:1rem;color:#e0ebee}
+.winter-event>span:last-child{font-size:.875rem;color:#d0e2e7;display:block}
+.winter-sales{padding:15px 20px;background:#1d3d49;border:1px solid #49626c;border-radius:9px;font-size:.9375rem;margin-bottom:24px;color:#edf4f5}
+.winter-sales strong{color:#f5d994}
+.winter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.winter-card{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.winter-photo{display:grid;place-items:center;aspect-ratio:1/1;background:#f0f3f3;overflow:hidden}
+.winter-photo img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;transition:transform .2s}
+.winter-photo:hover img{transform:scale(1.025)}
+.winter-card-copy{padding:24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.winter-kicker{font-size:.875rem;text-transform:uppercase;font-weight:750;letter-spacing:.08em;color:#087777;margin-bottom:9px}
+.winter-card h3{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;font-weight:400;line-height:1.2;letter-spacing:-.025em;margin-bottom:12px}
+.winter-badge{background:#edf6f4;color:#19564f;font-size:.875rem;font-weight:650;border-radius:5px;padding:5px 9px;margin-bottom:15px}
+.winter-card-copy>p{color:var(--muted);font-size:1rem}
+.winter-card-copy .winter-price{color:var(--ink);font-size:1.05rem;font-weight:750;margin:12px 0 16px}
+.winter-price span,.winter-grand-price span{font-size:.9375rem;font-weight:400}
+.winter-card-copy>.btn{width:100%;margin-top:auto}
+.winter-post{font-size:.875rem;font-weight:650;line-height:1.45;min-height:44px;display:inline-flex;align-items:center;margin-top:9px}
+.winter-sponsor{font-size:.875rem;min-height:32px;display:inline-flex;align-items:center;color:var(--deep);margin-bottom:5px}
+.winter-grand{margin-top:26px;background:#173b49;border:1px solid #667879;border-radius:14px;display:grid;grid-template-columns:310px minmax(0,1fr);overflow:hidden;align-items:center}
+.winter-grand-photo{background:#0b1d2a;height:100%;display:grid;place-items:center}
+.winter-grand-photo img{width:100%;height:100%;object-fit:contain}
+.winter-grand-copy{padding:30px 38px}
+.winter-grand h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.85rem,3vw,2.65rem);font-weight:400;line-height:1.12;margin-bottom:15px}
+.winter-grand p{color:#e2eef1;max-width:650px}
+.winter-grand .winter-grand-price{color:#f7dfa8;font-size:1.4rem;font-weight:750;margin-bottom:8px}
+.winter-grand-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.winter-grand-actions .btn{background:#f4dca4;color:#14313e}
+.winter-grand-actions .btn:hover{background:#ffe8b5}
+.winter-grand-actions .winter-post{color:#fff;margin:0}
+.winter-more{text-align:center;color:#dae9ed;font-size:1rem;margin:24px 0 19px}
+.winter-ticket-note{background:#1d3d49;border-radius:9px;padding:17px 22px;font-size:.9375rem;color:#e2eef1}
+.winter-ticket-note>strong{color:#f5d994}
+.winter-card-copy .winter-in-person{background:#edf6f4;border-radius:7px;padding:12px;font-size:.9375rem}
+.winter-grand .winter-in-person{padding:14px 0 0;margin:0}
+@media(max-width:1000px){.winter-grid{gap:16px}.winter-card-copy{padding:20px}.winter-card h3{font-size:1.45rem}.winter-heading{gap:28px;grid-template-columns:minmax(0,1fr) 300px}.winter-grand{grid-template-columns:260px minmax(0,1fr)}.winter-grand-copy{padding:26px}}
+@media(max-width:760px){.winter-feature{padding-block:34px}.winter-heading{grid-template-columns:1fr;gap:22px}.winter-heading h2{font-size:clamp(2.6rem,8vw,3.8rem)}.winter-heading>div>p{font-size:1.125rem}.winter-event{border-left:0;border-top:1px solid #57707b;padding:20px 0 0}.winter-grid{grid-template-columns:1fr}.winter-card{display:grid;grid-template-columns:42% minmax(0,1fr)}.winter-photo{height:100%;min-height:300px;aspect-ratio:auto}.winter-card-copy{padding:22px}.winter-grand{grid-template-columns:230px minmax(0,1fr)}.winter-grand-copy{padding:24px}.winter-grand-actions{gap:6px}}
+@media(max-width:540px){.winter-card,.winter-grand{display:flex;flex-direction:column}.winter-photo{width:100%;min-height:0;aspect-ratio:1/1}.winter-card-copy{width:100%;padding:24px}.winter-card h3{font-size:1.75rem}.winter-grand-photo{width:100%;height:auto;max-height:none}.winter-grand-photo img{max-height:380px;object-fit:contain}.winter-grand-copy{padding:26px}.winter-grand-actions{align-items:stretch;flex-direction:column;gap:4px}.winter-grand-actions .winter-post{justify-content:center}.winter-sales{padding:16px;font-size:.9375rem}.winter-ticket-note{padding:18px}.winter-event-date{font-size:1.1rem}}

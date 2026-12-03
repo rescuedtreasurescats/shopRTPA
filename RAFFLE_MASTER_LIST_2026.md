@@ -1,0 +1,18 @@
+# Winter Wonderland 2026 — Raffle Master List
+
+Running list of published raffles. Add each new basket here when its Facebook post is published.
+
+| Raffle | Basket / prize name | Facebook post |
+| --- | --- | --- |
+| Basket 1 — Books | Blind Date with a Book + Cozy Reading (two baskets, two winners) | https://www.facebook.com/groups/147953258572717/permalink/30062073933400588 |
+| Basket 2 — Tea | A Cup of Cozy: The Ultimate Tea Lover’s Basket | https://www.facebook.com/groups/147953258572717/permalink/30067345389540109 |
+| Basket 3 — Aveda | Aveda Luxury Spa Basket — donated by Sterling Salon | https://www.facebook.com/groups/147953258572717/permalink/30085593834381931 |
+| Grand prize | Litter-Robot 4 — donated by Whisker | https://www.facebook.com/groups/147953258572717/permalink/29765998199674831 |
+
+Drawing: Sunday, December 20, 2026. Baskets at 2 p.m. Eastern; Litter-Robot at 3 p.m. Eastern. Pet Supplies Plus, 980 Ridge Road, Webster, NY.
+
+ShopRTPA feature: https://shoprtpa.com/#fundraisers
+
+Website raffle feature comes down December 20, 2026 at 5 p.m. Eastern. Keep this master list after the feature is removed.
+
+Last updated: December 3, 2026. All four links and prize mappings were verified against their published posts.

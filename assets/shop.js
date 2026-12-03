@@ -1,3 +1,44 @@
+/* Seasonal raffle visibility: all times are Eastern, with explicit UTC offsets. */
+(() => {
+  const end = Date.parse('2026-12-20T17:00:00-05:00');
+  const onlineEnd = Date.parse('2026-12-19T00:00:00-05:00');
+  let timer;
+  const refresh = () => {
+    clearTimeout(timer);
+    const now = Date.now();
+    if (now >= end) {
+      document.documentElement.setAttribute('data-raffles-expired', '');
+      document.querySelectorAll('dialog[data-raffle-season][open]').forEach(dialog => dialog.close());
+      document.querySelectorAll('[data-raffle-season]').forEach(node => node.remove());
+      document.body.classList.remove('modal-open');
+      return;
+    }
+    const onlineClosed = now >= onlineEnd;
+    document.querySelectorAll('[data-raffle-online]').forEach(node => { node.hidden = onlineClosed; });
+    document.querySelectorAll('[data-raffle-in-person]').forEach(node => { node.hidden = !onlineClosed; });
+    document.querySelectorAll('[data-raffle-draw]').forEach(card => {
+      const drawn = now >= Date.parse(card.dataset.raffleDraw);
+      card.querySelectorAll('[data-raffle-online]').forEach(node => { node.hidden = onlineClosed || drawn; });
+      card.querySelectorAll('[data-raffle-in-person]').forEach(node => { node.hidden = !onlineClosed || drawn; });
+      card.querySelectorAll('[data-raffle-finished]').forEach(node => { node.hidden = !drawn; });
+    });
+    document.querySelectorAll('dialog[data-raffle-season][open]').forEach(dialog => {
+      if (onlineClosed) dialog.close();
+    });
+    const next = [onlineEnd, Date.parse('2026-12-20T14:00:00-05:00'), Date.parse('2026-12-20T15:00:00-05:00'), end].find(time => time > now);
+    timer = setTimeout(refresh, Math.min(next - now, 2147483647));
+  };
+  refresh();
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  document.querySelectorAll('[data-basket-name]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelector('[data-basket-selected]').textContent = button.dataset.basketName;
+      document.querySelector('[data-basket-selected-note]').textContent = button.dataset.basketNote;
+    });
+  });
+})();
+
 (() => {
   let opener;
   document.querySelectorAll('[data-dialog]').forEach(button => {

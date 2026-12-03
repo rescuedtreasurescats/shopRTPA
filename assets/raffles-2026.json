@@ -1,0 +1,50 @@
+{
+  "year": 2026,
+  "expiresAt": "2026-12-20T17:00:00-05:00",
+  "onlineSalesEnd": "2026-12-19T00:00:00-05:00",
+  "basketDrawing": "2026-12-20T14:00:00-05:00",
+  "grandPrizeDrawing": "2026-12-20T15:00:00-05:00",
+  "basketPayPal": "https://www.paypal.com/donate/?hosted_button_id=CA5LPAJRUANE6",
+  "grandPrizePayPal": "https://www.paypal.com/donate/?hosted_button_id=DLGXZF5BW45ZN",
+  "baskets": [
+    {
+      "number": 1,
+      "key": "books",
+      "name": "Blind Date with a Book + Cozy Reading",
+      "badge": "Two baskets. Two winners.",
+      "description": "A surprise read, cozy comforts, and a little time for yourself. Two beautiful book baskets mean two lucky winners.",
+      "note": "BASKET 1 - BOOKS",
+      "post": "30062073933400588",
+      "image": "books.jpg",
+      "alt": "Winter Wonderland book basket filled with books, cozy reading treats, and a mug"
+    },
+    {
+      "number": 2,
+      "key": "tea",
+      "name": "A Cup of Cozy",
+      "badge": "The ultimate tea lover's basket",
+      "description": "Beautiful teaware, artisan teas, honey, shortbread, a soft throw, and a floral journal. Your perfect winter afternoon, tucked into one lovely basket.",
+      "note": "BASKET 2 - TEA",
+      "post": "30067345389540109",
+      "image": "tea.jpg",
+      "alt": "A Cup of Cozy tea basket with a botanical teapot, tea, honey, shortbread, a blanket, and journal"
+    },
+    {
+      "number": 3,
+      "key": "aveda",
+      "name": "Aveda Luxury Spa Basket",
+      "badge": "Donated by Sterling Salon",
+      "description": "Eight luxurious Aveda products, botanical aromas, comforting tea, and a festive glass. A little holiday pampering with over $200 in retail value.",
+      "note": "BASKET 3 - AVEDA",
+      "post": "30085593834381931",
+      "image": "aveda.jpg",
+      "alt": "Sterling Salon Aveda basket with eight body care, bath, tea, and aroma products"
+    }
+  ],
+  "grandPrize": {
+    "name": "Litter-Robot 4",
+    "post": "29765998199674831",
+    "note": "Litter-Robot Raffle",
+    "price": "$10 each or 4 for $30"
+  }
+}
