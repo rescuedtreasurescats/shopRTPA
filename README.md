@@ -43,3 +43,7 @@ Basket #4, Meowy Christmas Stocking, was published December 3, 2026: https://www
 ## Lottery raffles (#6 and #7)
 
 Basket 6 is A Little Tree, a Lot of Luck (lottery tree), and Basket 7 is A Wreath of Good Fortune (lottery wreath). Both use the approved revised Winter Wonderland photographs, full approved copy, standard $5/1 or $20/5 basket pricing, and their own basket-number payment notes. Their on-site posts are raffle-lottery-tree.html and raffle-lottery-wreath.html. Facebook posts were scheduled when Sue authorized these website pages; add source permalinks after publication. Preserve the approved copy without teaser sentences that reveal the next raffle. Do not suggest dividing one ticket purchase across multiple raffles; purchases apply to the named raffle. Keep the compact homepage promo unchanged.
+
+## Mani, Pedi & Me Time (#8)
+
+Basket 8 uses Sue’s approved Winter Wonderland photograph of the clear pampering tote, the complete scheduled Facebook copy, standard $5/1 or $20/5 basket pricing, and BASKET 8 + name + phone number in PayPal. Its full on-site post is raffle-mani-pedi.html. The image is the exact selected photo, saved without visual changes. The Facebook post is scheduled; add its permalink after publication. The manifest, compact gallery card, and running master list include Basket 8. The new post inherits the existing online-sales deadline and December 20 seasonal expiry.
