@@ -9,7 +9,13 @@
   if (!ALLOWED_PAGES.has(location.pathname)) return;
 
   const CHOICE_KEY = 'shoprtpa.analytics.choice.v1';
+  const CHOICE_PROBE_KEY = 'shoprtpa.analytics.choice.storage-check';
+  const HISTORY_CHOICE_KEY = 'shoprtpaAnalyticsChoice';
   const CHOICE_LIFETIME = 180 * 24 * 60 * 60 * 1000;
+  const COUNTRY_URL = 'https://api.country.is/';
+  const COUNTRY_KEY = 'shoprtpa.analytics.country.v1';
+  const COUNTRY_LIFETIME = 15 * 60 * 1000;
+  const COUNTRY_TIMEOUT = 2500;
   const DONATION_ID = '5B9DBQVHYKR76';
   const gaConfigured = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID);
   const clarityConfigured = /^[a-z0-9]+$/.test(CLARITY_PROJECT_ID);
@@ -24,7 +30,11 @@
   const detailVendors = { 'coffee-dialog': 'coffee', 'favorites-dialog': 'favorites', 'tagsforhope-dialog': 'tagsforhope' };
   const pageName = location.pathname === '/' || location.pathname === '/index.html' ? 'home' : location.pathname.slice(1, -5);
   let active = false;
+  let activeMode = null;
   let providersLoaded = false;
+  let region = { status: 'idle', country: null };
+  let regionGeneration = 0;
+  let regionController;
   let observer;
   const impressions = new Map();
   const timers = new Map();
@@ -32,36 +42,81 @@
   const viewed = new Set();
   let memoryOnlyChoice = false;
 
+  const checkChoiceStorage = () => {
+    try {
+      const previous = localStorage.getItem(CHOICE_PROBE_KEY);
+      try {
+        localStorage.setItem(CHOICE_PROBE_KEY, '1');
+        return localStorage.getItem(CHOICE_PROBE_KEY) === '1';
+      } finally {
+        if (previous === null) localStorage.removeItem(CHOICE_PROBE_KEY);
+        else localStorage.setItem(CHOICE_PROBE_KEY, previous);
+      }
+    } catch (_) { return false; }
+  };
+  let choiceStorageAvailable = checkChoiceStorage();
+  const historyChoice = record => {
+    try {
+      const state = history.state && typeof history.state === 'object' ? { ...history.state } : {};
+      if (record) state[HISTORY_CHOICE_KEY] = record;
+      else delete state[HISTORY_CHOICE_KEY];
+      history.replaceState(state, '');
+    } catch (_) { /* Unwritable preference storage also disables automatic starts. */ }
+  };
+
   const privacySignal = () => navigator.globalPrivacyControl === true || ['1', 'yes'].includes(String(navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack).toLowerCase());
   const readChoice = () => {
     try {
+      const fallback = history.state?.[HISTORY_CHOICE_KEY];
+      if (fallback?.value === 'declined' && Number.isFinite(fallback.expires) && fallback.expires > Date.now()) {
+        if (choiceStorageAvailable) {
+          try {
+            localStorage.setItem(CHOICE_KEY, JSON.stringify(fallback));
+            if (JSON.parse(localStorage.getItem(CHOICE_KEY))?.value !== 'declined') throw new Error('Choice could not be saved');
+            historyChoice(null);
+          } catch (_) { choiceStorageAvailable = false; memoryOnlyChoice = true; }
+        }
+        return 'declined';
+      }
+    } catch (_) { /* Continue with the existing stored preference. */ }
+    try {
       const choice = JSON.parse(localStorage.getItem(CHOICE_KEY));
-      return choice && ['accepted', 'declined'].includes(choice.value) && choice.expires > Date.now() ? choice.value : null;
+      if (!choice || !['accepted', 'declined'].includes(choice.value) || !Number.isFinite(choice.expires) || choice.expires <= Date.now()) return null;
+      // A stale acceptance cannot restart tracking after a failed withdrawal save.
+      return choice.value === 'accepted' && !choiceStorageAvailable ? null : choice.value;
     } catch (_) { memoryOnlyChoice = true; return null; }
   };
   let choice = readChoice();
+  const analyticsMode = () => {
+    if (privacySignal() || choice === 'declined') return null;
+    if (choice === 'accepted') return 'explicit';
+    return choiceStorageAvailable && region.status === 'resolved' && region.country === 'US' ? 'regional' : null;
+  };
 
   const notice = document.createElement('aside');
   notice.className = 'privacy-notice';
   notice.setAttribute('aria-label', 'Optional analytics');
   notice.hidden = true;
-  notice.innerHTML = '<h2>Help us improve ShopRTPA?</h2><p>With your permission, Google Analytics and Microsoft Clarity measure visits, clicks and scrolling. Optional analytics stay off until you accept.</p><div class="privacy-actions"><button type="button" class="btn secondary" data-analytics-choice="accepted">Accept</button><button type="button" class="btn secondary" data-analytics-choice="declined">Decline</button><a class="privacy-details" href="#privacy-choices" data-privacy-choices>Privacy details</a></div>';
+  notice.innerHTML = '<h2>Help us improve ShopRTPA?</h2><p>We use optional cookies and analytics to help improve your experience on ShopRTPA.</p><div class="privacy-actions"><button type="button" class="btn secondary" data-analytics-choice="accepted">Accept</button><button type="button" class="btn secondary" data-analytics-choice="declined">Decline</button><a class="privacy-details" href="#privacy-choices" data-privacy-choices>Learn more</a></div>';
   document.body.append(notice);
 
   const panel = document.createElement('dialog');
   panel.className = 'privacy-dialog';
   panel.id = 'privacy-choices';
   panel.setAttribute('aria-labelledby', 'privacy-title');
-  panel.innerHTML = '<button type="button" class="privacy-close" aria-label="Close privacy choices">×</button><h2 id="privacy-title">Privacy choices</h2><p>With your permission, Google Analytics helps us understand visits, referral sources and shopping-link clicks. Microsoft Clarity creates heatmaps and session replays of clicks and scrolling so we can improve the shop.</p><p>These services may use cookies and receive browser and device information. Advertising features are off. Search inputs are masked, and this website does not ask for personal or payment information. Purchases and donations finish on partner websites under their own privacy policies.</p><p>Analytics stay off until you accept. We remember your choice on this browser for 180 days. You can change it here at any time. Declining after accepting refreshes this page to stop active analytics.</p><p class="privacy-status" role="status"></p><div class="privacy-actions"><button type="button" class="btn secondary" data-analytics-choice="accepted">Accept analytics</button><button type="button" class="btn secondary" data-analytics-choice="declined">Decline analytics</button></div><p class="privacy-links"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a></p>';
+  panel.innerHTML = '<button type="button" class="privacy-close" aria-label="Close privacy choices">×</button><h2 id="privacy-title">Privacy choices</h2><p>Google Analytics measures visits, referral sources and shopping-link clicks. Microsoft Clarity creates heatmaps and session replays of clicks and scrolling to help us improve the shop. These services receive browser, device and network information. Advertising features are off, and search inputs are masked.</p><p>For visits identified as coming from the United States, optional analytics can start automatically. You can decline here at any time. For other or unknown locations, analytics stay off until you accept. Your saved choice and your browser’s Global Privacy Control or Do Not Track signal take priority.</p><p>Google Analytics may use analytics cookies when analytics are on. Clarity uses cookies only after you choose Accept; otherwise its United States regional measurement is cookie-free. When your browser allows it, we remember your choice for 180 days. Declining while analytics are on refreshes this page to stop them.</p><p>If there is no saved choice or browser privacy signal, Country.is uses your connection’s IP address to return a country. We keep only the country code for up to 15 minutes in this tab; we do not add it or the returned IP address to analytics events.</p><p>Purchases and donations finish on partner websites under their own privacy policies. This website does not ask for personal or payment information.</p><p class="privacy-status" role="status"></p><div class="privacy-actions"><button type="button" class="btn secondary" data-analytics-choice="accepted">Accept analytics</button><button type="button" class="btn secondary" data-analytics-choice="declined">Decline analytics</button></div><p class="privacy-links"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy</a><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft privacy</a><a href="https://country.is/" target="_blank" rel="noopener noreferrer">Country lookup service</a></p>';
   document.body.append(panel);
 
   const updateChoices = () => {
     const signal = privacySignal();
-    notice.hidden = signal || choice !== null || panel.open;
+    notice.hidden = signal || choice !== null || panel.open || region.status !== 'resolved' || analyticsMode() === 'regional';
     panel.querySelector('.privacy-status').textContent = signal
       ? 'Your browser has a privacy signal enabled. Optional analytics stay off.'
       : choice === 'accepted' ? 'Your current choice: optional analytics accepted.'
       : choice === 'declined' ? 'Your current choice: optional analytics declined.'
+      : !choiceStorageAvailable ? 'Optional analytics are off because your browser cannot save privacy choices. You can accept for this page.'
+      : region.status !== 'resolved' ? 'Checking the regional setting. Optional analytics are currently off.'
+      : region.country === 'US' ? 'Optional analytics are on for this United States visit. You have not saved a choice; you can decline below.'
       : 'Optional analytics are currently off. Choose whether to allow them.';
     panel.querySelector('[data-analytics-choice="accepted"]').disabled = signal;
   };
@@ -76,6 +131,59 @@
     updateChoices();
     scheduleVisible();
   });
+
+  const cancelRegionLookup = () => {
+    regionGeneration++;
+    regionController?.abort();
+    regionController = undefined;
+    if (region.status === 'pending') region = { status: 'idle', country: null };
+  };
+  const resolveRegion = async () => {
+    if (privacySignal() || choice !== null || !choiceStorageAvailable || region.status !== 'idle') return;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(COUNTRY_KEY));
+      const age = Date.now() - cached?.at;
+      if (cached && /^[A-Z]{2}$/.test(cached.country) && Number.isFinite(age) && age >= 0 && age < COUNTRY_LIFETIME) {
+        region = { status: 'resolved', country: cached.country };
+        reconcilePolicy();
+        return;
+      }
+    } catch (_) { /* A lookup can still proceed when session storage is unavailable. */ }
+
+    region = { status: 'pending', country: null };
+    const generation = ++regionGeneration;
+    let country = null;
+    let timeout;
+    updateChoices();
+    try {
+      const controller = new AbortController();
+      regionController = controller;
+      timeout = setTimeout(() => controller.abort(), COUNTRY_TIMEOUT);
+      const response = await fetch(COUNTRY_URL, {
+        mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        cache: 'no-store', signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Country lookup unavailable');
+      const data = await response.json();
+      if (typeof data.country === 'string' && /^[A-Z]{2}$/.test(data.country)) country = data.country;
+    } catch (_) { /* Unknown location keeps analytics off and offers an explicit choice. */ }
+    finally {
+      clearTimeout(timeout);
+      if (generation === regionGeneration) regionController = undefined;
+    }
+    // An explicit choice or browser privacy signal always beats a late response.
+    if (generation !== regionGeneration) return;
+    if (choice !== null || privacySignal()) {
+      region = { status: 'idle', country: null };
+      reconcilePolicy();
+      return;
+    }
+    region = { status: 'resolved', country };
+    if (country) {
+      try { sessionStorage.setItem(COUNTRY_KEY, JSON.stringify({ country, at: Date.now() })); } catch (_) { /* Cache is optional. */ }
+    }
+    reconcilePolicy();
+  };
 
   const safePageUrl = () => location.origin + location.pathname;
   const safeReferrer = () => {
@@ -177,14 +285,29 @@
   };
 
   const startAnalytics = () => {
-    if (active || privacySignal() || choice !== 'accepted') return;
+    const mode = analyticsMode();
+    if (!mode) return;
+    if (active) {
+      if (activeMode === mode) return;
+      if (mode === 'explicit') {
+        // This update follows a real Accept action, not regional eligibility.
+        if (gaConfigured) window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        if (clarityConfigured) window.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
+        activeMode = mode;
+      } else {
+        // Remove cookies/listeners from the previously explicit mode before changing basis.
+        stopAnalytics();
+      }
+      return;
+    }
     active = true;
+    activeMode = mode;
     if (gaConfigured) {
       window['ga-disable-' + GA_MEASUREMENT_ID] = false;
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-      window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-      window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.gtag('consent', 'default', { analytics_storage: mode === 'regional' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      if (mode === 'explicit') window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       window.gtag('set', 'ads_data_redaction', true);
       window.gtag('set', 'url_passthrough', false);
       window.gtag('js', new Date());
@@ -202,7 +325,8 @@
     }
     if (clarityConfigured) {
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-      window.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
+      // Regional US measurement is cookieless; only an explicit Accept grants storage.
+      window.clarity('consentv2', { analytics_Storage: mode === 'explicit' ? 'granted' : 'denied', ad_Storage: 'denied' });
       window.clarity('set', 'shop_page', pageName);
       addScript('https://www.clarity.ms/tag/' + CLARITY_PROJECT_ID, 'shoprtpa-clarity-tag');
       providersLoaded = true;
@@ -220,6 +344,7 @@
   };
   const stopAnalytics = () => {
     active = false;
+    activeMode = null;
     observer?.disconnect();
     for (const target of timers.keys()) cancelTimer(target);
     if (gaConfigured) {
@@ -231,16 +356,34 @@
     // A fresh page fully unloads both SDKs, including their automatic listeners.
     if (providersLoaded) location.reload();
   };
-  const saveChoice = value => {
-    choice = value;
-    try {
-      localStorage.setItem(CHOICE_KEY, JSON.stringify({ value, expires: Date.now() + CHOICE_LIFETIME }));
-      memoryOnlyChoice = false;
-    } catch (_) { memoryOnlyChoice = true; /* The in-page choice still applies when storage is unavailable. */ }
-    if (panel.open) panel.close();
+  function reconcilePolicy() {
+    const signal = privacySignal();
+    if (signal || choice !== null) cancelRegionLookup();
+    if (!choiceStorageAvailable && choice === null) region = { status: 'resolved', country: null };
     updateChoices();
-    if (value === 'accepted') startAnalytics();
-    else stopAnalytics();
+    if (analyticsMode()) { startAnalytics(); return; }
+    if (active) { stopAnalytics(); return; }
+    if (!signal && choice === null && region.status === 'idle') void resolveRegion();
+  }
+  const saveChoice = value => {
+    cancelRegionLookup();
+    choice = value;
+    const record = { value, expires: Date.now() + CHOICE_LIFETIME };
+    try {
+      localStorage.setItem(CHOICE_KEY, JSON.stringify(record));
+      if (JSON.parse(localStorage.getItem(CHOICE_KEY))?.value !== value) throw new Error('Choice could not be saved');
+      choiceStorageAvailable = true;
+      memoryOnlyChoice = false;
+      historyChoice(null);
+    } catch (_) {
+      choiceStorageAvailable = false;
+      memoryOnlyChoice = true;
+      // Carry a declined choice through withdrawal's refresh when WebStorage is unavailable.
+      historyChoice(value === 'declined' ? record : null);
+    }
+    if (panel.open) panel.close();
+    reconcilePolicy();
+    if (value === 'declined' && !active) clearAnalyticsCookies();
   };
   const placement = element => element.closest('dialog') ? 'details_dialog'
     : element.closest('.announcement') ? 'announcement'
@@ -312,8 +455,8 @@
     track('garment_filter', { garment_style: event.target.value || 'all', site_area: 'catalog' });
   });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && !memoryOnlyChoice) { choice = readChoice(); updateChoices(); }
-    if ((privacySignal() || choice !== 'accepted') && active) { stopAnalytics(); return; }
+    if (!document.hidden && !memoryOnlyChoice) choice = readChoice();
+    reconcilePolicy();
     if (document.hidden) for (const target of timers.keys()) cancelTimer(target);
     else scheduleVisible();
   });
@@ -321,17 +464,13 @@
   window.addEventListener('storage', event => {
     if (event.key !== CHOICE_KEY && event.key !== null) return;
     choice = readChoice();
-    updateChoices();
-    if (choice === 'accepted') startAnalytics();
-    else stopAnalytics();
+    reconcilePolicy();
   });
   window.addEventListener('pageshow', () => {
     const saved = memoryOnlyChoice ? choice : readChoice();
-    if (saved !== choice) { choice = saved; updateChoices(); }
-    if (privacySignal() || choice !== 'accepted') { if (active) stopAnalytics(); }
-    else startAnalytics();
+    if (saved !== choice) choice = saved;
+    reconcilePolicy();
   });
   if (location.hash === '#privacy-choices') openChoices();
-  updateChoices();
-  startAnalytics();
+  reconcilePolicy();
 })();
