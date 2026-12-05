@@ -47,3 +47,29 @@ Basket 6 is A Little Tree, a Lot of Luck (lottery tree), and Basket 7 is A Wreat
 ## Mani, Pedi & Me Time (#8)
 
 Basket 8 uses Sue’s approved Winter Wonderland photograph of the clear pampering tote, the complete scheduled Facebook copy, standard $5/1 or $20/5 basket pricing, and BASKET 8 + name + phone number in PayPal. Its full on-site post is raffle-mani-pedi.html. The image is the exact selected photo, saved without visual changes. The Facebook post is scheduled; add its permalink after publication. The manifest, compact gallery card, and running master list include Basket 8. The new post inherits the existing online-sales deadline and December 20 seasonal expiry.
+
+## Optional shop analytics
+
+The five regular shopping pages load `assets/analytics.js` and `assets/analytics.css`. Raffle listing/detail pages do not load analytics; keep them excluded. The shared analytics module also allows only the regular page paths. Set the public Google Analytics measurement ID and Microsoft Clarity project ID in the two constants at the top of that module.
+
+Neither analytics provider is requested before the visitor accepts. Accept/Decline are equally visible; the choice lasts 180 days in this browser. The footer's Privacy choices link lets visitors change it. Global Privacy Control and Do Not Track suppress tracking even when an older stored choice accepted it. Withdrawing consent disables Google Analytics, revokes both providers' analytics consent, clears their first-party cookies, and reloads active pages to unload all provider listeners. Cross-tab preference changes are honored. Advertising storage, ad user data, ad personalization and Google signals stay disabled. No on-site payment or purchase/revenue events are claimed.
+
+Keep GA4 enhanced outbound-click, site-search, form-interaction and browser-history page-view measurement off: the module records only explicit whitelisted interactions and never sends apparel search text. GA4 page locations omit queries/fragments, GA4 referrers omit paths/queries, and only ordinary `utm_source`, `utm_medium` and `utm_campaign` labels are used for campaign attribution. Clarity masks search inputs and records its own page URL for heatmaps/replays. Regular page views, devices, acquisition and Clarity heatmaps/replays complement the events below.
+
+| Event | Meaning |
+| --- | --- |
+| `section_view` | A section heading was at least 40% visible for 700 ms. |
+| `vendor_view` | A vendor heading was visible for the same dwell period. |
+| `vendor_details` | Opened a vendor information dialog. |
+| `vendor_click` | Followed a named partner's shopping/referral link, including dialog links. |
+| `apparel_view` | A visible product image passed the dwell period; hidden filtered products are excluded. |
+| `apparel_click` | Followed an Amazon product or catalog link. |
+| `apparel_details` | Opened the Tomorrow back-art preview. |
+| `collection_click` | Followed an apparel collection link. |
+| `collection_filter` | Selected a catalog collection filter. |
+| `garment_filter` | Changed the garment filter. |
+| `donation_click` | Clicked the exact general-donation PayPal button `5B9DBQVHYKR76`. |
+
+Impressions are deduplicated per page load. Register event-scoped custom dimensions for `page_group`, `site_area`, `vendor_name`, `product_id` (Amazon ASIN), `collection_name`, `garment_style`, and `link_position`. Outbound events also supply `link_domain`. No names, email addresses, entered search text, buyer details, order values or ticket purchases are added to these events. Never classify all PayPal links as donations; the basket and robot checkout IDs are distinct and excluded.
+
+The permanent general Donate announcement links on every page use `https://www.paypal.com/donate/?hosted_button_id=5B9DBQVHYKR76`. Keep that URL separate from all raffle checkout URLs.
