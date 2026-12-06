@@ -12,6 +12,7 @@ Running list of approved website raffles. Add each Facebook permalink when its s
 | Basket 6 - Lottery Tree | A Little Tree, a Lot of Luck | https://shoprtpa.com/raffle-lottery-tree.html | |
 | Basket 7 - Lottery Wreath | A Wreath of Good Fortune | https://shoprtpa.com/raffle-lottery-wreath.html | |
 | Basket 8 - Mani/Pedi | Mani, Pedi & Me Time | https://shoprtpa.com/raffle-mani-pedi.html | |
+| Basket 9 - Local Treasures | Local Treasures: Sip, Cruise & Explore | https://shoprtpa.com/raffle-local-treasures.html | |
 | Grand prize | Litter-Robot 4 — donated by Whisker | https://shoprtpa.com/raffle-litter-robot.html | https://www.facebook.com/groups/147953258572717/permalink/29765998199674831 |
 
 Drawing: Sunday, December 20, 2026. Baskets at 2 p.m. Eastern; Litter-Robot at 3 p.m. Eastern. Pet Supplies Plus, 980 Ridge Road, Webster, NY.
@@ -22,8 +23,10 @@ Full raffle collection: https://shoprtpa.com/raffles.html
 
 Website raffle feature comes down December 20, 2026 at 5 p.m. Eastern. Keep this master list after the feature is removed.
 
-Last updated: December 3, 2026. The five Facebook links and prize mappings were verified against their published posts. Matching ShopRTPA posts now contain the full approved copy and photos, with the same PayPal links.
+Last updated: December 6, 2026. The five Facebook links and prize mappings were verified against their published posts. Matching ShopRTPA posts now contain the full approved copy and photos, with the same PayPal links.
 
 Lottery tree (#6) and lottery wreath (#7) are approved for the website; their Facebook posts are scheduled and permalinks will be added after publication. Each purchase applies to its named raffle.
 
 Mani, Pedi & Me Time (#8) is approved for the website with its Winter Wonderland tote photograph and full scheduled Facebook copy. The Facebook permalink will be added after publication.
+
+Local Treasures (#9) is the final basket raffle before the Litter-Robot grand prize. Sue published the Facebook post and approved the matching graphic and full website copy on December 6. All nine basket raffles are now available. Add the Facebook permalink when supplied.

@@ -79,3 +79,8 @@ Keep GA4 enhanced outbound-click, site-search, form-interaction and browser-hist
 Impressions are deduplicated per page load. Register event-scoped custom dimensions for `page_group`, `site_area`, `vendor_name`, `product_id` (Amazon ASIN), `collection_name`, `garment_style`, and `link_position`. Outbound events also supply `link_domain`. No names, email addresses, entered search text, buyer details, order values or ticket purchases are added to these events. Never classify all PayPal links as donations; the basket and robot checkout IDs are distinct and excluded.
 
 The permanent general Donate announcement links on every page use `https://www.paypal.com/donate/?hosted_button_id=5B9DBQVHYKR76`. Keep that URL separate from all raffle checkout URLs.
+
+
+## Basket 9 - Local Treasures
+
+Local Treasures is the final basket raffle before the grand prize. Sue posted its approved graphic and complete copy on Facebook on December 6, 2026, and authorized publication. Its on-site page is raffle-local-treasures.html. Use BASKET 9 - LOCAL TREASURES plus name and phone in PayPal, with standard $5/1 or $20/5 basket pricing. The source graphic is copied without visual changes. Preserve the three confirmed experiences (Casa Larga, Rochester By Water, Memorial Art Gallery) and the custom Christmas keepsake box; the gallery-pass quantity is unspecified. No gift-certificate expiration wording is in the approved promotional copy. The homepage stays compact, and the gallery now announces that all nine baskets are available. The standard raffle sales cutoff and seasonal removal behavior still apply. Add the original Facebook permalink when supplied.
