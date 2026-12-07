@@ -77,21 +77,28 @@
       "number": 4,
       "key": "stocking",
       "name": "Meowy Christmas Stocking",
-      "badge": "Stuffed with feline fun!",
-      "description": "A tuxedo-cat stocking filled with books, a crocheted kitty, festive accessories, and fun feline-themed surprises for your favorite cat lover.",
+      "badge": "Squishy Cat + Cat Paw Squishy",
+      "description": "A Squishy Cat stress-relief toy and Cat Paw Squishy join books, a crocheted kitty, a festive tote, and more in this cat-lover's Christmas stocking.",
       "note": "BASKET 4",
       "post": "30085785851029396",
-      "image": "stocking.jpg",
-      "alt": "Meowy Christmas Stocking with cat-themed books, a crocheted kitty, a festive tote, and holiday accessories",
+      "image": "stocking-squishies.jpg",
+      "alt": "Original stocking photo showing the boxed Squishy Cat stress-relief toy and Cat Paw Squishy beside the tuxedo-cat stocking",
       "detailsPage": "raffle-stocking.html",
       "photos": [
         {
+          "src": "assets/raffles/stocking-squishies.jpg",
+          "alt": "Original stocking photo showing the boxed Squishy Cat stress-relief toy and Cat Paw Squishy beside the tuxedo-cat stocking",
+          "caption": "Squishy Cat + Cat Paw Squishy — both included!"
+        },
+        {
           "src": "assets/raffles/stocking.jpg",
-          "alt": "Meowy Christmas Stocking with cat-themed books, a crocheted kitty, a festive tote, and holiday accessories"
+          "alt": "Meowy Christmas Stocking with cat-themed books, a crocheted kitty, a festive tote, and holiday accessories",
+          "caption": "Books, a festive tote, a crocheted kitty, and more in the same prize."
         }
       ],
-      "postText": "WINTER WONDERLAND RAFFLE #4 - Meowy Christmas Stocking\n\nStuffed with feline fun!\n\nCalling all cat lovers! Santa Paws has been busy stuffing this adorable Christmas stocking with all sorts of fun feline-themed goodies. Because let's face it, you can never have too much cat stuff!\n\nThis festive collection includes:\n• Adorable tuxedo cat Christmas stocking\n• Crocheted kitty\n• Christmas cat figurine\n• Squishy cat stress-relief toy\n• Cat paw squishy toy\n• Crafting with Cat Hair book (finally, something to do with all that cat hair!)\n• Chicken Soup for the Soul: Loving Our Cats\n• Christmas cat-themed fabric tote\n• Assorted cat-themed accessories and more fun surprises!\n\nWe've taken some of the goodies out of the stocking so you can sneak a peek at what's inside!\nIt's the purr-fect Christmas gift for your favorite cat lover, even if that happens to be YOU!\n\n RAFFLE TICKETS\n$5 for 1 ticket\n$20 for 5 tickets\nPurchase your tickets here:\n\nhttps://www.paypal.com/donate/?hosted_button_id=CA5LPAJRUANE6\n\nIMPORTANT: Please include BASKET 4, your name and PHONE NUMBER in the payment notes!\n\nOnline ticket sales through December 18.\nLIVE DRAWING Sunday, December 20 at 2 PM\nPet Supplies Plus, Webster, NY\nCash and card ticket purchases will also be available on the day of the drawing.\nYou do NOT need to be present to win!\nEvery ticket purchased helps Rescued Treasures Pet Adoptions provide food, shelter, medical care and second chances to homeless animals.\n\nHelp us make Christmas a little merrier for the kitties still waiting for families of their own. \n\n\n#WinterWonderlandRaffle #MeowyChristmas #SantaPaws #CatLovers #RescuedTreasuresPetAdoptions",
-      "sourceCapturedOn": "2026-12-03"
+      "postText": "WINTER WONDERLAND RAFFLE #4 - Meowy Christmas Stocking\n\nTwo squishies, one stocking full of feline fun!\n\nA Squishy Cat stress-relief toy AND a Cat Paw Squishy are both included! See them in the original photo, then take a look at the other cat-themed treats in the same prize.\n\nCalling all cat lovers! Santa Paws has been busy stuffing this adorable Christmas stocking with all sorts of fun feline-themed goodies. Because let's face it, you can never have too much cat stuff!\n\nThis festive collection includes:\n• Adorable tuxedo cat Christmas stocking\n• Crocheted kitty\n• Christmas cat figurine\n• Squishy cat stress-relief toy\n• Cat paw squishy toy\n• Crafting with Cat Hair book (finally, something to do with all that cat hair!)\n• Chicken Soup for the Soul: Loving Our Cats\n• Christmas cat-themed fabric tote\n• Assorted cat-themed accessories and more fun surprises!\n\nWe've taken some of the goodies out of the stocking so you can sneak a peek at what's inside!\nIt's the purr-fect Christmas gift for your favorite cat lover, even if that happens to be YOU!\n\n RAFFLE TICKETS\n$5 for 1 ticket\n$20 for 5 tickets\nPurchase your tickets here:\n\nhttps://www.paypal.com/donate/?hosted_button_id=CA5LPAJRUANE6\n\nIMPORTANT: Please include BASKET 4, your name and PHONE NUMBER in the payment notes!\n\nOnline ticket sales through December 18.\nLIVE DRAWING Sunday, December 20 at 2 PM\nPet Supplies Plus, Webster, NY\nCash and card ticket purchases will also be available on the day of the drawing.\nYou do NOT need to be present to win!\nEvery ticket purchased helps Rescued Treasures Pet Adoptions provide food, shelter, medical care and second chances to homeless animals.\n\nHelp us make Christmas a little merrier for the kitties still waiting for families of their own. \n\n\n#WinterWonderlandRaffle #MeowyChristmas #SantaPaws #CatLovers #RescuedTreasuresPetAdoptions",
+      "sourceCapturedOn": "2026-12-03",
+      "websiteUpdatedOn": "2026-12-06"
     },
     {
       "number": 5,
@@ -220,3 +227,4 @@
   },
   "galleryPage": "raffles.html"
 }
+
