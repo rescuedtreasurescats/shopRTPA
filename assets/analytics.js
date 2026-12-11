@@ -22,12 +22,13 @@
   const vendors = {
     sweets: { name: "See's Candies", host: 'www.yumraising.com' },
     coffee: { name: 'Giving Bean', host: 'store.givingbean.com' },
+    'grounds-and-hounds': { name: 'Grounds & Hounds', host: 'grounds-and-hounds-coffee-co.sjv.io' },
     favorites: { name: 'Litter-Robot', host: 'share.litter-robot.com' },
     tagsforhope: { name: 'TagsforHope', host: 'www.tagsforhope.com' },
     rada: { name: 'Rada Cutlery', host: 'radafundraising.myshopify.com' }
   };
   const collections = new Set(['all', 'new-designs', 'lost-pet-recovery', 'rescue-classics', 'christmas']);
-  const detailVendors = { 'coffee-dialog': 'coffee', 'favorites-dialog': 'favorites', 'tagsforhope-dialog': 'tagsforhope' };
+  const detailVendors = { 'grounds-dialog': 'grounds-and-hounds', 'coffee-dialog': 'coffee', 'favorites-dialog': 'favorites', 'tagsforhope-dialog': 'tagsforhope' };
   const pageName = location.pathname === '/' || location.pathname === '/index.html' ? 'home' : location.pathname.slice(1, -5);
   let active = false;
   let activeMode = null;
