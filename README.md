@@ -22,7 +22,7 @@ The home page has one compact, clickable Winter Wonderland promo. The full prize
 
 When Sue posts a new basket, add its published name, number, source permalink, approved photo, payment note, sponsor, and short description to the manifest and to the full gallery in the marked WINTER-WONDERLAND-2026 block on raffles.html. Keep index.html as a compact promo linking to raffles.html; NEVER insert basket cards or the full gallery into the homepage. Add its name/link to the running master list. Publish only raffles Sue has approved for the website; their Facebook posts may still be scheduled. Preserve the shared basket dialog and exact phone-number requirement. The manifest is documentation for ongoing edits; HTML is rendered statically and does not fetch the JSON.
 
-Online PayPal buttons close at midnight Eastern after December 18. In-person availability is shown until the relevant drawing, then a thank-you message. All raffle promotions, dialogs, and navigation links are automatically removed from the DOM on December 20, 2026 at 5 p.m. Eastern (22:00 UTC), including the homepage promo, prize page gallery, and open/background tabs on return. The direct raffles.html URL then shows an ended message with a link back to the shop. A pre-paint date check hides them before the shared script runs. The separately scheduled cleanup removes the seasonal source after the event; retain all regular merchandise and the year-round Litter-Robot referral.
+Raffle payment links and pages stay available until Sue explicitly directs closure. Drawing times are informational and do not control payment or page visibility.
 
 Master list source links:
 - Basket 1: https://www.facebook.com/groups/147953258572717/permalink/30062073933400588
@@ -34,7 +34,7 @@ Master list source links:
 
 Each gallery photo and Full details & photos link opens an on-site post: raffle-books.html, raffle-tea.html, raffle-aveda.html, and raffle-litter-robot.html. The gallery layout and compact homepage promo are unchanged. Each post reproduces the approved published Facebook body text captured December 3, with local copies of the posted photos (including both book baskets). Facebook UI, comments, reactions, and login prompts are excluded. Truncated display URLs are expanded to the already-approved PayPal payment links. No Facebook account is needed to read or buy tickets.
 
-The manifest stores each prize's detailsPage, photos, postText, sourceCapturedOn, and original Facebook ID. For future raffles, author the complete approved post once, save it in postText, create the matching on-site detail page, and use that same copy for any later Facebook post. Only publish raffles Sue has approved for the website. Keep the homepage promo compact and the gallery card style unchanged; point photo and Full details links to the new detailsPage. Preserve the separate basket/robot payment URLs and note requirements. Online checkout links close after December 18 and all on-site raffle posts expire December 20 at 5 p.m. Eastern, showing an ended message at their direct URLs. Add both on-site and original Facebook links to the running master list.
+The manifest stores each prize's detailsPage, photos, postText, sourceCapturedOn, and original Facebook ID. For future raffles, author the complete approved post once, save it in postText, create the matching on-site detail page, and use that same copy for any later Facebook post. Only publish raffles Sue has approved for the website. Keep the homepage promo compact and the gallery card style unchanged; point photo and Full details links to the new detailsPage. Preserve the separate basket/robot payment URLs and note requirements. Add both on-site and original Facebook links to the running master list.
 
 The website uses direct existing PayPal checkout links; it does not take payments or collect buyer information itself. The Facebook discovery check remains paused while Facebook requires sign-in.
 
@@ -46,7 +46,7 @@ Basket 6 is A Little Tree, a Lot of Luck (lottery tree), and Basket 7 is A Wreat
 
 ## Mani, Pedi & Me Time (#8)
 
-Basket 8 uses Sue’s approved Winter Wonderland photograph of the clear pampering tote, the complete scheduled Facebook copy, standard $5/1 or $20/5 basket pricing, and BASKET 8 + name + phone number in PayPal. Its full on-site post is raffle-mani-pedi.html. The image is the exact selected photo, saved without visual changes. The Facebook post is scheduled; add its permalink after publication. The manifest, compact gallery card, and running master list include Basket 8. The new post inherits the existing online-sales deadline and December 20 seasonal expiry.
+Basket 8 uses Sue’s approved Winter Wonderland photograph of the clear pampering tote, the complete scheduled Facebook copy, standard $5/1 or $20/5 basket pricing, and BASKET 8 + name + phone number in PayPal. Its full on-site post is raffle-mani-pedi.html. The image is the exact selected photo, saved without visual changes. The Facebook post is scheduled; add its permalink after publication. The manifest, compact gallery card, and running master list include Basket 8.
 
 ## Optional shop analytics
 
@@ -83,7 +83,7 @@ The permanent general Donate announcement links on every page use `https://www.p
 
 ## Basket 9 - Local Treasures
 
-Local Treasures is the final basket raffle before the grand prize. Sue posted its approved graphic and complete copy on Facebook on December 6, 2026, and authorized publication. Its on-site page is raffle-local-treasures.html. Use BASKET 9 - LOCAL TREASURES plus name and phone in PayPal, with standard $5/1 or $20/5 basket pricing. The source graphic is copied without visual changes. Preserve the three confirmed experiences (Casa Larga, Rochester By Water, Memorial Art Gallery) and the custom Christmas keepsake box; the gallery-pass quantity is unspecified. No gift-certificate expiration wording is in the approved promotional copy. The homepage stays compact, and the gallery now announces that all nine baskets are available. The standard raffle sales cutoff and seasonal removal behavior still apply. Add the original Facebook permalink when supplied.
+Local Treasures is the final basket raffle before the grand prize. Sue posted its approved graphic and complete copy on Facebook on December 6, 2026, and authorized publication. Its on-site page is raffle-local-treasures.html. Use BASKET 9 - LOCAL TREASURES plus name and phone in PayPal, with standard $5/1 or $20/5 basket pricing. The source graphic is copied without visual changes. Preserve the three confirmed experiences (Casa Larga, Rochester By Water, Memorial Art Gallery) and the custom Christmas keepsake box; the gallery-pass quantity is unspecified. No gift-certificate expiration wording is in the approved promotional copy. The homepage stays compact, and the gallery now announces that all nine baskets are available. Add the original Facebook permalink when supplied.
 
 ## Grounds & Hounds Coffee Co.
 
