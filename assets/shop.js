@@ -1,7 +1,6 @@
 /* Seasonal raffle visibility: all times are Eastern, with explicit UTC offsets. */
 (() => {
   const end = Date.parse('2026-12-20T17:00:00-05:00');
-  const onlineEnd = Date.parse('2026-12-19T00:00:00-05:00');
   let timer;
   const refresh = () => {
     clearTimeout(timer);
@@ -14,19 +13,12 @@
       document.querySelectorAll('[data-raffle-ended]').forEach(node => { node.hidden = false; });
       return;
     }
-    const onlineClosed = now >= onlineEnd;
-    document.querySelectorAll('[data-raffle-online]').forEach(node => { node.hidden = onlineClosed; });
-    document.querySelectorAll('[data-raffle-in-person]').forEach(node => { node.hidden = !onlineClosed; });
     document.querySelectorAll('[data-raffle-draw]').forEach(card => {
       const drawn = now >= Date.parse(card.dataset.raffleDraw);
-      card.querySelectorAll('[data-raffle-online]').forEach(node => { node.hidden = onlineClosed || drawn; });
-      card.querySelectorAll('[data-raffle-in-person]').forEach(node => { node.hidden = !onlineClosed || drawn; });
+      card.querySelectorAll('[data-raffle-online]').forEach(node => { node.hidden = drawn; });
       card.querySelectorAll('[data-raffle-finished]').forEach(node => { node.hidden = !drawn; });
     });
-    document.querySelectorAll('dialog[data-raffle-season][open]').forEach(dialog => {
-      if (onlineClosed) dialog.close();
-    });
-    const next = [onlineEnd, Date.parse('2026-12-20T14:00:00-05:00'), Date.parse('2026-12-20T15:00:00-05:00'), end].find(time => time > now);
+    const next = [Date.parse('2026-12-20T14:00:00-05:00'), Date.parse('2026-12-20T15:00:00-05:00'), end].find(time => time > now);
     timer = setTimeout(refresh, Math.min(next - now, 2147483647));
   };
   refresh();
