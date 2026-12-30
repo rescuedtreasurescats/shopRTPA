@@ -4,7 +4,7 @@ Rescued Treasures Pet Adoptions fundraising storefront. Buildless HTML, shared C
 
 Production is GitHub Pages at shoprtpa.com in rescuedtreasurescats/shopRTPA. Keep CNAME, .nojekyll, and production hosting configuration unchanged. The older Sites publication is a separate private review copy.
 
-The home page features apparel collections, See’s Candies, Giving Bean, Litter-Robot referrals, and clearly labeled upcoming cookies. The apparel gallery supports text search, collection filters, and garment filters. Existing category URLs and all 24 curated Amazon product links are preserved. The Amazon brand-search link is the URL supplied by Sue on November 30, 2026.
+The home page features apparel collections, Giving Bean, Grounds & Hounds, TagsforHope, Rada Cutlery, Litter-Robot referrals, and clearly labeled upcoming cookies. The apparel gallery supports text search, collection filters, and garment filters. Existing category URLs and all 24 curated Amazon product links are preserved. The Amazon brand-search link is the URL supplied by Sue on November 30, 2026.
 
 Amazon and other fundraising partners own checkout and display current prices, options, availability, delivery, and returns. No on-site payments, accounts, inventory, or customer data collection. Cookie concept previews remain labeled as concepts. Public rescue links use rescued-treasures.com.
 
@@ -15,6 +15,10 @@ The Look Who Got a Tomorrow collection includes the regular T-shirt, women’s V
 Verified Tomorrow products are labeled as front-and-back designs. Their badges open the approved back artwork, and the collection shows a back-design preview. Artwork is losslessly encoded from the original RTPA_Tomorrow_Back_Amazon.png in the rescue’s Amazon apparel Drive folder.
 
 The Rescue Classics crossbody bag (B0HTHKMD7B) appears in Accessories and the searchable main catalog. Its black product photo uses Sue’s supplied screenshot, framed without Amazon controls or pricing; the source image remains unmodified. The product card notes the black and beige options shown in the approved listing.
+
+## See’s Candies — retired
+
+At Sue’s direction, the See’s Candies 2026 fundraiser listing was removed from ShopRTPA. The vendor’s store is scheduled to close December 31, 2026; do not renew unless Sue asks. Original listing and image are retained in repository history/assets for potential reuse. Historical analytics remain intact.
 
 ## Winter Wonderland 2026 — completed
 
