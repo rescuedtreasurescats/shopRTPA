@@ -1,6 +1,6 @@
 # Winter Wonderland 2026 — Raffle Master List
 
-Running list of approved website raffles. Add each Facebook permalink when its scheduled post is published.
+**COMPLETED — December 29, 2026.** Historical list of approved website raffles and Facebook source posts. Website sales and promotions have ended; former raffle URLs now show a closed notice.
 
 | Raffle | Basket / prize name | ShopRTPA post | Facebook post |
 | --- | --- | --- | --- |
@@ -21,9 +21,9 @@ ShopRTPA feature: https://shoprtpa.com/#fundraisers
 
 Full raffle collection: https://shoprtpa.com/raffles.html
 
-Website raffle feature comes down December 20, 2026 at 5 p.m. Eastern. Keep this master list after the feature is removed.
+The original planned takedown was December 20, 2026 at 5 p.m. Eastern; manual closure was approved and completed December 29, 2026. Keep this master list as the historical record.
 
-Last updated: December 6, 2026. The five Facebook links and prize mappings were verified against their published posts. Matching ShopRTPA posts now contain the full approved copy and photos, with the same PayPal links.
+Historical campaign notes (December 6, 2026): The five Facebook links and prize mappings were verified against their published posts. Matching ShopRTPA posts now contain the full approved copy and photos, with the same PayPal links.
 
 Lottery tree (#6) and lottery wreath (#7) are approved for the website; their Facebook posts are scheduled and permalinks will be added after publication. Each purchase applies to its named raffle.
 
