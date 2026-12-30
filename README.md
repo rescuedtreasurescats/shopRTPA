@@ -18,7 +18,11 @@ The Rescue Classics crossbody bag (B0HTHKMD7B) appears in Accessories and the se
 
 ## Winter Wonderland 2026 — completed
 
-The holiday basket and Litter-Robot raffles are closed as of December 29, 2026. All public promotions, merchandise-page navigation links, and ticket checkout controls have been removed. The former listing and prize URLs display a closed notice and a path back to the shop; the public raffle manifest now records only closed status. Preserve the historical source via repository history and `RAFFLE_MASTER_LIST_2026.md`. The regular Litter-Robot referral, general donation link, and all other shop partners remain unchanged. Do not reopen or publish a raffle without Sue’s explicit instruction.
+The holiday basket and Litter-Robot raffles are closed as of December 29, 2026. All public promotions, merchandise-page navigation links, and ticket checkout controls have been removed. The former listing and prize URLs are reserved for reuse but contain no raffle content and redirect visitors to the normal shop. The public raffle manifest records only closed status. Preserve the historical source via repository history and `RAFFLE_MASTER_LIST_2026.md`. The regular Litter-Robot referral, general donation link, and all other shop partners remain unchanged. Do not reopen or publish a raffle without Sue’s explicit instruction.
+
+### Reuse for the next fundraiser
+
+Retain the inactive listing and detail URLs, shared assets, and historical master list. The complete listing, detail, and homepage feature layouts from the 2026 campaign are preserved in Git commit `c60e0384d2d2a6f881e574d30e205e7a368589d1`. Use those layouts as a reference only: replace all prize information, images, dates, payment destinations, ticket pricing, and campaign metadata with approved new information. Test navigation and checkout before publishing; do not restore the old raffle payment links or automatically reactivate the retired campaign.
 
 ## Optional shop analytics
 
