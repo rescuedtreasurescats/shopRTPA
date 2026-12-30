@@ -20,7 +20,6 @@
   const gaConfigured = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID);
   const clarityConfigured = /^[a-z0-9]+$/.test(CLARITY_PROJECT_ID);
   const vendors = {
-    sweets: { name: "See's Candies", host: 'www.yumraising.com' },
     coffee: { name: 'Giving Bean', host: 'store.givingbean.com' },
     'grounds-and-hounds': { name: 'Grounds & Hounds', host: 'grounds-and-hounds-coffee-co.sjv.io' },
     favorites: { name: 'Litter-Robot', host: 'share.litter-robot.com' },
